@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ultimate Tech Giveaway Survey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Enhanced gradient for a premium tech feel */
+            background: linear-gradient(135deg, #10b981, #0ea5e9, #0f766e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            animation: bgShift 10s infinite alternate;
+        }
+
+        @keyframes bgShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        .btn {
+            transition: .2s ease-in-out;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .fade-in {
+            animation: fade .6s ease-in-out;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div id="box" class="max-w-lg w-full bg-white rounded-3xl shadow-2xl p-8 text-center border-t-8 border-indigo-600 fade-in">
+
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-indigo-700 mb-2">
+        The Ultimate Tech Giveaway 📱
+    </h1>
+
+    <p class="text-sm font-semibold text-gray-500 mb-6">
+        Exclusive Offer: {{OFFER_ID: 75626}}
+    </p>
+
+    <p id="subtitle" class="text-gray-600 mb-6 text-lg font-medium">
+        Complete this short survey to check your eligibility for a high-value prize! 🎁
+    </p>
+
+    <p id="question" class="text-2xl font-bold text-gray-800 mb-8 fade-in"></p>
+
+    <div id="buttons" class="space-y-4">
+        <!-- Buttons tailored to yes/no questions -->
+        <button onclick="answer(true)" class="btn w-full py-4 rounded-xl text-xl text-white font-semibold bg-green-600 shadow-lg hover:bg-green-700">Yes, Absolutely!</button>
+        <button onclick="answer(false)" class="btn w-full py-4 rounded-xl text-xl text-white font-semibold bg-red-600 shadow-lg hover:bg-red-700">No, I'm not.</button>
+    </div>
+
+    <div class="mt-6">
+        <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+            <div id="progress" class="h-full bg-indigo-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <p class="text-sm mt-2 font-semibold text-gray-500">Question <span id="step">1</span> of 3</p>
+    </div>
+
+    <!-- Processing -->
+    <div id="loading" class="hidden mt-6 fade-in">
+        <svg class="animate-spin h-12 w-12 text-indigo-500 mx-auto mb-3" viewBox="0 0 24 24">
+            <circle class="opacity-30" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path fill="currentColor" d="M4 12A8 8 0 0112 4V0C5.37 0 0 5.37 0 12h4z"></path>
+        </svg>
+        <p class="font-semibold text-gray-700 text-lg">Verifying eligibility for a high-value prize...</p>
+    </div>
+
+    <!-- Final Screen -->
+    <div id="final" class="hidden fade-in mt-8">
+        <h2 class="text-3xl font-bold text-indigo-600 mb-2">✅ Success! You are Eligible.</h2>
+        <p class="text-lg text-gray-600 mb-6 font-medium">You have qualified for The Ultimate Tech Giveaway!</p>
+
+        <a id="claimBtn"
+            href="#"
+            target="_blank"
+            class="block w-full py-5 text-2xl uppercase rounded-xl text-white font-bold shadow-xl transition duration-300"
+            style="background: linear-gradient(90deg, #3b82f6, #1d4ed8); box-shadow: 0px 8px 20px rgba(59, 130, 246, 0.4);">
+            Claim Your Prize Now! 🚀
+        </a>
+
+        <p class="text-xs text-gray-400 mt-3">Offer secured for a limited time — tap to continue to your CPA link.</p>
+    </div>
+
+</div>
+
+<script>
+    // 1. UPDATED CPA AFFILIATE LINK
+    const CPA_LINK = "https://leadads.go2jump.org/aff_c?offer_id=75626&aff_id=12137"; 
+
+    // 2. CUSTOMIZED QUESTIONS FOR TECH GIVEAWAY
+    const questions = [
+        "Are you 18 years or older and a resident of the US/UK?",
+        "Do you currently use a smartphone or tablet that is less than 3 years old?",
+        "Would you be interested in receiving a brand new iPhone or similar high-value tech gadget for free?"
+    ];
+
+    let step = 0;
+
+    function loadQuestion() {
+        // Apply fade-in effect when loading a new question
+        const questionElement = document.getElementById("question");
+        questionElement.classList.remove("fade-in");
+        void questionElement.offsetWidth; // Trigger reflow
+        questionElement.classList.add("fade-in");
+
+        questionElement.innerText = questions[step];
+        document.getElementById("step").innerText = step + 1;
+        document.getElementById("progress").style.width = ((step + 1) / questions.length) * 100 + "%";
+    }
+
+    function answer(choice) {
+        // Note: The answer choice is ignored, all paths lead to the final CPA link.
+        step++;
+        if (step < questions.length) {
+            loadQuestion();
+        } else {
+            // Hide survey elements
+            document.getElementById("buttons").classList.add("hidden");
+            document.getElementById("question").classList.add("hidden");
+
+            // Show loading animation
+            document.getElementById("loading").classList.remove("hidden");
+            document.getElementById("subtitle").innerText = "Analyzing Results...";
+
+            // Simulate eligibility check delay
+            setTimeout(() => {
+                document.getElementById("loading").classList.add("hidden");
+                
+                // Show final claim screen
+                const finalScreen = document.getElementById("final");
+                finalScreen.classList.remove("hidden");
+                
+                // Set the final link
+                document.getElementById("claimBtn").href = CPA_LINK;
+                
+                document.getElementById("subtitle").innerText = "Result Ready (Step 3/3 Complete) ✔";
+
+                // Ensure the final screen scrolls into view if needed
+                finalScreen.scrollIntoView({ behavior: 'smooth' });
+            }, 2500); // 2.5 seconds loading
+        }
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
